@@ -1,0 +1,53 @@
+# Panel de administración con Decap CMS. Edita data/articles.json en tu repositorio de GitHub.
+# Requiere configurar el inicio de sesión con GitHub (ver README.md). Cambia TU-USUARIO/TU-REPOSITORIO.
+backend:
+  name: github
+  repo: TU-USUARIO/TU-REPOSITORIO
+  branch: main
+publish_mode: editorial_workflow
+media_folder: assets/img
+public_folder: /assets/img
+locale: es
+collections:
+  - name: contenido
+    label: Contenido
+    files:
+      - name: noticias
+        label: Noticias y resultados
+        file: data/articles.json
+        fields:
+          - label: Noticias
+            name: articles
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - { label: Identificador (URL), name: id, widget: string, hint: "Solo minúsculas, números y guiones. Será la dirección de la noticia." }
+              - { label: Deporte, name: sport, widget: select, options: [{label: Fórmula 1, value: f1}, {label: MotoGP, value: moto}, {label: MLB, value: mlb}] }
+              - { label: Fecha de publicación, name: iso, widget: string, hint: "Formato AAAA-MM-DD. Una fecha futura no oculta la noticia: no hay programación automática." }
+              - { label: Titular, name: title, widget: string }
+              - { label: Subtítulo, name: lede, widget: text }
+              - { label: Dato destacado de la ilustración, name: badge, widget: string, hint: "Texto corto, por ejemplo P1 o 4-1." }
+              - label: Datos clave
+                name: facts
+                widget: list
+                field: { label: Dato (etiqueta y valor separados por barra |), name: dato, widget: string }
+                required: false
+              - label: Cuerpo
+                name: body
+                widget: list
+                fields:
+                  - { label: Subtítulo de sección, name: h, widget: string }
+                  - { label: Texto, name: p, widget: text }
+              - label: Fuente
+                name: source
+                widget: object
+                fields:
+                  - { label: Enlace, name: url, widget: string }
+                  - { label: Nombre, name: name, widget: string }
+              - { label: Etiquetas, name: tags, widget: list, field: { label: Etiqueta, name: tag, widget: string } }
+              - { label: Es análisis, name: analysis, widget: boolean, default: false }
+              - { label: Destacada, name: featured, widget: boolean, default: false }
+              - { label: Noticia principal de portada, name: hero, widget: boolean, default: false }
+              - { label: Autor, name: author, widget: string, default: Redacción Pit y Diamante }
+              - { label: Foto (archivo en assets/img), name: image, widget: string, required: false, hint: "Déjalo vacío para usar la ilustración. Si pones una foto, indica su crédito." }
+              - { label: Crédito de la foto, name: credit, widget: string, required: false }
